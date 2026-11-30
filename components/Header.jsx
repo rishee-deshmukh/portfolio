@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import ThemeToggle from './ThemeToggle'
 import Logo from './Logo'
+import ResumeLink from './ResumeLink'
 import { SITE } from '@/content/site'
 
 export default function Header() {
@@ -12,7 +13,7 @@ export default function Header() {
           <Link href="/#work">Work</Link>
           <Link href="/#experience">Experience</Link>
           <Link href="/#contact">Contact</Link>
-          <a className="nav-resume" href={SITE.resume} target="_blank" rel="noopener noreferrer">Résumé ↓</a>
+          <ResumeLink className="nav-resume">Résumé ↓</ResumeLink>
           <ThemeToggle />
         </nav>
       </div>

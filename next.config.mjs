@@ -37,6 +37,14 @@ const nextConfig = {
           { key: 'Content-Security-Policy', value: csp },
         ],
       },
+      {
+        // The résumé overlay embeds this one file in an iframe; everything else stays unframeable.
+        source: '/resume.pdf',
+        headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Content-Security-Policy', value: csp.replace("frame-ancestors 'none'", "frame-ancestors 'self'") },
+        ],
+      },
     ]
   },
 }
