@@ -12,7 +12,7 @@ export default function Header() {
           <Link href="/#work">Work</Link>
           <Link href="/#experience">Experience</Link>
           <Link href="/#contact">Contact</Link>
-          <a className="nav-resume" href={SITE.resume} download>Résumé ↓</a>
+          <a className="nav-resume" href={SITE.resume} target="_blank" rel="noopener noreferrer">Résumé ↓</a>
           <ThemeToggle />
         </nav>
       </div>
