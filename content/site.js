@@ -1,5 +1,5 @@
 // All site copy lives here. Every fact below comes from the updated CV
-// (updated_master_cv.pdf), the public GitHub repos, or the original
+// (master_cv_10dec26.pdf), the public GitHub repos, or the original
 // multi-agent project files. Items marked TODO need the owner's confirmation.
 
 export const SITE = {
@@ -28,6 +28,50 @@ export const INTRO = {
 };
 
 export const PROJECTS = [
+  {
+    slug: "job-application-assistant",
+    title: "Job Application Assistant",
+    year: "2026",
+    tag: "Local-first",
+    summary:
+      "Local-first job search system that polls 100 employer job boards and screens postings against a candidate profile. It never submits an application: the candidate reviews and submits.",
+    stack: ["Python", "FastAPI", "SQLite", "Playwright", "Chrome Extension", "Ollama"],
+    links: [
+      { label: "Repository on GitHub", href: "https://github.com/rishee-deshmukh/automated-job-application" },
+    ],
+    sections: [
+      {
+        heading: "What it is",
+        body: [
+          "A system that runs locally. It collects postings from employer job boards on Greenhouse, Lever and Ashby, then screens them against a candidate profile using seniority, location, experience and learned-preference rules.",
+        ],
+        stats: [
+          { value: "27,000+", label: "postings tracked from 100 boards (about 20,400 active)" },
+          { value: "~86%", label: "of active postings rejected by the screening rules" },
+        ],
+        note: "Figures as of December 2026.",
+      },
+      {
+        heading: "Rules versus a local model",
+        body: [
+          "I benchmarked a local LLM (Qwen3 4B via Ollama) against a rule-based extractor on 105 postings. The labels were written by an AI. A hybrid of the two recognised more skills but was far slower, so rules stayed the default.",
+        ],
+        stats: [
+          { value: "0.84 → 0.87", label: "skill F1: rules alone versus the hybrid" },
+          { value: "18 s", label: "median per posting for the hybrid, versus about 0.01 s for rules" },
+        ],
+      },
+      {
+        heading: "Making the ranked queue fast",
+        body: [
+          "The ranked queue now orders jobs using light columns and loads full records only for the 200 jobs shown.",
+        ],
+        stats: [
+          { value: "5.1 s → 0.26 s", label: "ranked-queue page load (0.26 s is the median), on a copy of a 20,000-job database" },
+        ],
+      },
+    ],
+  },
   {
     slug: "multi-agent-code-review",
     title: "Multi-agent code review",
@@ -252,12 +296,12 @@ export const EDUCATION = [
 ];
 
 export const SKILLS = [
-  { group: "Languages", items: "Python, Go, Java, JavaScript, TypeScript, C, C++, C#, Solidity" },
-  { group: "Backend", items: "Node.js, Express.js, FastAPI, Django, Kafka, REST APIs, WebSockets, Server-Sent Events" },
+  { group: "Languages", items: "Python, Go, Java, JavaScript, TypeScript, SQL, C, C++, C#, Solidity" },
+  { group: "Backend", items: "Node.js, Express.js, FastAPI, Django, Kafka, REST APIs, API design, WebSockets, Server-Sent Events, Playwright" },
   { group: "Frontend", items: "React, Next.js, HTML5, CSS3, Tailwind CSS" },
-  { group: "Data", items: "PostgreSQL, DynamoDB, MySQL, MongoDB, Redis, Supabase, Oracle" },
-  { group: "Cloud and DevOps", items: "AWS (ECS Fargate, ElastiCache), GCP, Docker, Kubernetes, Git, GitHub Actions, CMake" },
-  { group: "AI and ML", items: "TensorFlow, PyTorch, Scikit-learn, HuggingFace, LangGraph, LLM integration, NumPy" },
+  { group: "Data", items: "PostgreSQL, DynamoDB, SQLite, MySQL, MongoDB, Redis, Supabase, Oracle" },
+  { group: "Cloud and DevOps", items: "AWS (ECS Fargate, ElastiCache), GCP, Docker, Kubernetes, Git, CI/CD, GitHub Actions, CMake" },
+  { group: "AI and ML", items: "TensorFlow, PyTorch, Scikit-learn, HuggingFace, LangGraph, LLM integration, Ollama, Claude Code, NumPy" },
   { group: "Security and networking", items: "Applied cryptography (X25519, ChaCha20-Poly1305, HKDF), bcrypt, libsodium, Semgrep, Bandit, Cisco IOS, IPv4/IPv6, VLAN, ACLs" },
   { group: "Blockchain and desktop", items: "Ethereum, smart contracts, Web3.js, Qt" },
 ];
