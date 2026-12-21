@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
+import ResumeLink from '@/components/ResumeLink'
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from '@/components/Icons'
 import {
   SITE, INTRO, PROJECTS, EXPERIENCE, EDUCATION, SKILLS, OFF_THE_CLOCK,
@@ -46,7 +47,7 @@ export default function Home() {
           </div>
           <p className="lede">{INTRO.lede}</p>
           <div className="actions">
-            <a className="btn btn-primary" href={SITE.resume} download><DownloadIcon />Download Résumé</a>
+            <ResumeLink className="btn btn-primary"><DownloadIcon />Download Résumé</ResumeLink>
             <a className="btn" href={`mailto:${SITE.email}`}><MailIcon />Email</a>
             <a className="btn" href={SITE.github} target="_blank" rel="noopener noreferrer"><GitHubIcon />GitHub</a>
             <a className="btn" href={SITE.linkedin} target="_blank" rel="noopener noreferrer"><LinkedInIcon />LinkedIn</a>

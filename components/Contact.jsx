@@ -1,4 +1,5 @@
 import ContactForm from './ContactForm'
+import ResumeLink from './ResumeLink'
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from './Icons'
 import { SITE } from '@/content/site'
 
@@ -13,7 +14,7 @@ export default function Contact() {
             <a className="email" href={`mailto:${SITE.email}`}><MailIcon /><span>{SITE.email}</span></a>
             <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer"><LinkedInIcon /><span>LinkedIn</span></a>
             <a href={SITE.github} target="_blank" rel="noopener noreferrer"><GitHubIcon /><span>GitHub</span></a>
-            <a href={SITE.resume} download><DownloadIcon /><span>Résumé (PDF)</span></a>
+            <ResumeLink><DownloadIcon /><span>Résumé (PDF)</span></ResumeLink>
           </div>
           {SITE.formspreeId ? (
             <ContactForm formId={SITE.formspreeId} />

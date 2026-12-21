@@ -230,6 +230,21 @@ img { display: block; max-width: 100%; height: auto; }
   .proof { grid-template-columns: 1fr; gap: var(--space-4); }
 }
 
+/* ── Résumé overlay ─────────────────────────────────────────── */
+
+.resume-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: var(--space-4); background: rgba(44, 14, 17, 0.72); }
+.resume-panel { display: flex; flex-direction: column; width: min(900px, 100%); height: min(92vh, 1100px); background: var(--bg); border-radius: var(--radius); overflow: hidden; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45); }
+.resume-bar { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4); border-bottom: 1px solid var(--line); }
+.resume-title { margin-right: auto; font-family: var(--serif); font-size: 1.375rem; }
+.resume-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: var(--pill); background: none; color: var(--ink); cursor: pointer; }
+.resume-btn:hover { background: var(--surface); }
+.resume-btn .icon { width: 20px; height: 20px; }
+.resume-frame { flex: 1; width: 100%; border: 0; background: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .resume-modal { animation: resume-fade 0.2s ease both; }
+  @keyframes resume-fade { from { opacity: 0; } }
+}
+
 /* ── Sections ───────────────────────────────────────────────── */
 
 .section { padding-block: var(--space-8); }
