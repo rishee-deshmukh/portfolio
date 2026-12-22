@@ -39,6 +39,16 @@ export const PROJECTS = [
     links: [
       { label: "Repository on GitHub", href: "https://github.com/rishee-deshmukh/automated-job-application" },
     ],
+    diagram: {
+      caption: "From job board to application",
+      stages: [
+        { title: "Job boards", items: ["Greenhouse", "Lever", "Ashby"] },
+        { title: "Rule-based extractor", items: ["Skills, experience, degree and pay"] },
+        { title: "Eligibility gates", items: ["Work authorization, location, seniority"] },
+        { title: "Ranked queue", items: ["Priority score, every result explained"] },
+        { title: "I submit", items: ["I review each application and press Submit"], key: true },
+      ],
+    },
     sections: [
       {
         heading: "What it is",
@@ -83,6 +93,16 @@ export const PROJECTS = [
     links: [
       { label: "v2 repository on GitHub", href: "https://github.com/rishee-deshmukh/Multi-Agent-Code-Review-System" },
     ],
+    diagram: {
+      caption: "Version 2 pipeline",
+      stages: [
+        { title: "Code", items: ["Python or JavaScript"] },
+        { title: "Static analysers", items: ["Semgrep", "Bandit", "Ruff", "ESLint"] },
+        { title: "Normalize", items: ["Findings in one shared format"] },
+        { title: "Three agents, in parallel", items: ["Security", "Performance", "Maintainability"], key: true },
+        { title: "Synthesizer", items: ["Merges, ranks and proposes fixed code"] },
+      ],
+    },
     sections: [
       {
         heading: "The idea",
@@ -139,6 +159,16 @@ export const PROJECTS = [
       "End-to-end encrypted messaging protocol: X25519 key exchange, ChaCha20-Poly1305, HKDF, key ratcheting and replay protection.",
     stack: ["Python", "X25519", "ChaCha20-Poly1305", "HKDF-SHA256", "Bloom filter"],
     links: [],
+    diagram: {
+      caption: "Key pipeline",
+      stages: [
+        { title: "X25519", items: ["Diffie-Hellman key exchange"] },
+        { title: "HKDF-SHA256", items: ["Key derivation"] },
+        { title: "Ratchet", items: ["A fresh key for every message"], key: true },
+        { title: "ChaCha20-Poly1305", items: ["Authenticated encryption"] },
+      ],
+      note: "Replay protection: Bloom filter message IDs and timestamp validation with a TTL.",
+    },
     sections: [
       {
         heading: "What it is",
@@ -169,6 +199,15 @@ export const PROJECTS = [
       { label: "Repository on GitHub", href: "https://github.com/rishee-deshmukh/E-Ballot-Blockchain-Based-Voting-System" },
       { label: "Published paper (DOI)", href: "https://doi.org/10.1504/IJEG.2024.142405" },
     ],
+    diagram: {
+      caption: "Voting contract",
+      stages: [
+        { title: "Owner sets up", items: ["Registers candidates", "Whitelists voters", "Starts and stops voting"] },
+        { title: "Voter", items: ["Signs through MetaMask and Web3.js"] },
+        { title: "Contract checks", items: ["Voting is open", "Voter is registered", "Has not voted yet"], key: true },
+        { title: "On-chain tally", items: ["Vote counts and current leader"] },
+      ],
+    },
     sections: [
       {
         heading: "What it is",
@@ -198,6 +237,15 @@ export const PROJECTS = [
       "T5-small fine-tuned on 50,000 WikiAuto sentence pairs and benchmarked against BART and a zero-shot Phi-3 Mini.",
     stack: ["Python", "PyTorch", "HuggingFace", "T5", "WikiAuto", "ASSET"],
     links: [],
+    diagram: {
+      caption: "Training and evaluation",
+      stages: [
+        { title: "WikiAuto", items: ["50,000 sentence pairs"] },
+        { title: "T5-small", items: ["Fine-tuned with FP16 and gradient accumulation"], key: true },
+        { title: "ASSET benchmark", items: ["T5-small", "BART", "Zero-shot Phi-3 Mini"] },
+        { title: "Metrics", items: ["SARI", "BLEU", "ROUGE-L", "Flesch Reading Ease"] },
+      ],
+    },
     sections: [
       {
         heading: "What it is",
@@ -225,6 +273,15 @@ export const PROJECTS = [
       "C++ desktop password manager with a Qt interface, master-password protection and libsodium-based encrypted local storage.",
     stack: ["C++", "Qt", "CMake", "libsodium"],
     links: [],
+    diagram: {
+      caption: "Encrypted local storage",
+      stages: [
+        { title: "Qt interface", items: ["Create, read, update and delete credentials"] },
+        { title: "Master password", items: ["Protects the vault"] },
+        { title: "libsodium", items: ["Encryption and password generation"], key: true },
+        { title: "Local storage", items: ["Encrypted on disk"] },
+      ],
+    },
     sections: [
       {
         heading: "What it is",
