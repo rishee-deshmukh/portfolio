@@ -1,7 +1,7 @@
 // The line art from the business card: four-point star, Libra glyph, the
 // constellation and the signature. Everything draws in currentColor, so it
 // follows the theme.
-import { DOTS, LIBRA, STAR, STARS } from './art-paths'
+import { DOTS, LIBRA, PEN, SIG, STAR, STARS } from './art-paths'
 
 // Draw-in order (globals.css): [shape, start delay in seconds]
 const LINES = [
@@ -49,8 +49,17 @@ export function Constellation() {
           // the first three dots end the lines; the rest are scattered and come out of order
           <circle key={`${x}-${y}`} className="appear" style={shine(i < 3 ? [1, 1, 1.35][i] : 0.2 + ((i * 7) % 11) / 10, i + 3)} cx={x} cy={y} r={r} fill="currentColor" />
         ))}
+        {/* signature.png shows through "ink"; "pen" uncovers it along the writing route */}
+        <mask id="sig-ink" maskUnits="userSpaceOnUse" {...SIG}>
+          <image href="/signature.png" preserveAspectRatio="none" {...SIG} />
+        </mask>
+        <mask id="sig-pen" maskUnits="userSpaceOnUse" {...SIG}>
+          <path className="pen" d={PEN} transform={`translate(${SIG.x} ${SIG.y}) scale(0.2)`} fill="none" stroke="#fff" strokeWidth="44" strokeLinecap="round" strokeLinejoin="round" pathLength="1" />
+        </mask>
+        <g className="signed" mask="url(#sig-pen)">
+          <rect fill="currentColor" mask="url(#sig-ink)" {...SIG} />
+        </g>
       </svg>
-      <Signature />
     </div>
   )
 }
