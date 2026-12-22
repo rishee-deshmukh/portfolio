@@ -434,6 +434,30 @@ h1 { font-family: var(--font-display); font-weight: 200; letter-spacing: -0.025e
   .watermark { top: auto; bottom: var(--space-3); transform: translateX(-50%); width: min(80%, 360px); }
 }
 
+/* small uppercase labels stay readable on a phone */
+@media screen and (max-width: 600px) {
+  .nav, .label, .work-meta, .role-dates, .field label, .js .more { font-size: 0.75rem; }
+}
+
+/* fingers need 44px; a mouse does not, so desktop keeps its spacing */
+@media screen and (pointer: coarse) {
+  .nav a, .back, .case-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .logo { min-height: 44px; }
+  .band-links { gap: 0; }
+  .band-links a { min-height: 44px; }
+}
+
+/* a phone on its side: text and art share the first screen */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  .hero { padding-block: var(--space-3) var(--space-6); }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 200px); }
+  .hero .constellation { order: 0; max-width: 200px; }
+  .hero h1 { font-size: 2.75rem; margin-top: var(--space-2); }
+  .hero h1 br { display: none; }
+  .hero .lede { font-size: 0.9375rem; margin-top: var(--space-2); }
+  .hero .actions { margin-top: var(--space-3); }
+}
+
 /* ── Motion: the constellation draws itself in once per visit, then twinkles ── */
 
 @media (prefers-reduced-motion: no-preference) {
