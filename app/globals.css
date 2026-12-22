@@ -415,6 +415,8 @@ h1 { font-family: var(--font-display); font-weight: 200; letter-spacing: -0.025e
 
   .section { padding-block: var(--space-7); }
   .role.timeline { padding-bottom: var(--space-6); }
+  /* the section already pads below the last entry */
+  .role:last-child { padding-bottom: 0; }
   .skill { padding-block: var(--space-3); }
   .skill dd { font-size: 0.9375rem; line-height: 1.55; }
 
