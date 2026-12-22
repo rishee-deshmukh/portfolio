@@ -11,16 +11,16 @@ export default function ResumeLink({ className, children }) {
   const [open, setOpen] = useState(false)
   const trigger = useRef(null)
   const closeBtn = useRef(null)
+  const dialog = useRef(null)
 
   useEffect(() => {
     if (!open) return
     const opener = trigger.current
-    const onKey = (e) => e.key === 'Escape' && setOpen(false)
-    document.addEventListener('keydown', onKey)
+    // showModal() makes the page behind inert and closes on Escape.
+    dialog.current.showModal()
     document.body.style.overflow = 'hidden'
     closeBtn.current?.focus()
     return () => {
-      document.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
       opener?.focus()
     }
@@ -40,8 +40,14 @@ export default function ResumeLink({ className, children }) {
       </a>
       {open &&
         createPortal(
-          <div className="resume-modal" onClick={() => setOpen(false)}>
-            <div className="resume-panel" role="dialog" aria-modal="true" aria-label="Résumé" onClick={(e) => e.stopPropagation()}>
+          <dialog
+            ref={dialog}
+            className="resume-modal"
+            aria-label="Résumé"
+            onClose={() => setOpen(false)}
+            onClick={(e) => e.target === e.currentTarget && setOpen(false)}
+          >
+            <div className="resume-panel">
               <div className="resume-bar">
                 <span className="resume-title">Résumé</span>
                 <a className="resume-btn" href={SITE.resume} download aria-label="Download résumé"><DownloadIcon /></a>
@@ -49,7 +55,7 @@ export default function ResumeLink({ className, children }) {
               </div>
               <iframe className="resume-frame" title="Résumé (PDF)" src={`${SITE.resume}#toolbar=0&navpanes=0&view=FitH`} />
             </div>
-          </div>,
+          </dialog>,
           document.body
         )}
     </>
