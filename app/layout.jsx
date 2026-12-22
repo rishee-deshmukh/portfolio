@@ -26,6 +26,10 @@ export const metadata = {
   twitter: { card: 'summary_large_image', title, description: SITE.description },
 }
 
+// Tells the browser both themes exist, so a dark device gets a dark blank page
+// while the stylesheet is still loading instead of a white flash.
+export const viewport = { colorScheme: 'light dark' }
+
 // Runs before first paint: restores a saved theme choice (otherwise the
 // system setting applies through CSS) and flags that JS is available.
 const initScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}}catch(e){}document.documentElement.classList.add('js')`
