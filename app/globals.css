@@ -263,7 +263,7 @@ h1 { font-family: var(--font-display); font-weight: 200; letter-spacing: -0.025e
 .work-row:hover > .star, .work-row:focus-visible > .star { opacity: 1; }
 .work-row:hover .work-arrow { transform: translateX(4px); }
 .work-title { font-weight: 300; font-size: clamp(1.4rem, 2.4vw, 1.85rem); letter-spacing: -0.01em; line-height: 1.25; }
-.work-sum { color: var(--muted); font-size: 1rem; margin-top: var(--space-2); max-width: 42rem; }
+.work-sum { display: block; color: var(--muted); font-size: 1rem; margin-top: var(--space-2); max-width: 42rem; }
 .work-meta, .role-dates { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
 .work-meta { text-align: right; white-space: nowrap; }
 .work-arrow { display: inline-block; transition: transform 0.2s ease; margin-left: var(--space-2); }
@@ -400,6 +400,36 @@ h1 { font-family: var(--font-display); font-weight: 200; letter-spacing: -0.025e
   .flow-step:last-child { padding-bottom: 0; }
   .flow-step:not(:last-child)::after { top: 20px; bottom: 6px; left: 5px; right: auto; width: 1px; height: auto; }
   .flow-mark { top: 5px; }
+}
+
+/* ── Phones: a shorter, calmer page ─────────────────────────── */
+
+.more { display: none; }
+
+@media screen and (max-width: 600px) {
+  /* smaller art, so the name and buttons are on the first screen */
+  .hero .constellation { max-width: 240px; }
+  .hero h1 { margin-top: var(--space-3); }
+  .hero .lede { margin-top: var(--space-3); }
+  .hero .actions { margin-top: var(--space-4); }
+
+  .section { padding-block: var(--space-7); }
+  .role.timeline { padding-bottom: var(--space-6); }
+  .skill { padding-block: var(--space-3); }
+  .skill dd { font-size: 0.9375rem; line-height: 1.55; }
+
+  .work-sum { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .js .role .bullets:not(.open) li:nth-child(n+3) { display: none; }
+  .js .more {
+    display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--space-1);
+    padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer;
+    font: inherit; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+  }
+
+  /* the sign's two bars sit under the quote, not through it */
+  .off { padding-bottom: var(--space-9); }
+  .watermark { top: auto; bottom: var(--space-3); transform: translateX(-50%); width: min(80%, 360px); }
 }
 
 /* ── Motion: the constellation draws itself in once per visit, then twinkles ── */
