@@ -51,5 +51,13 @@ export default function RevealObserver() {
     }
   }, [pathname])
 
+  // Once the signature has been written (the last step of the draw-in), keep the
+  // constellation still when the visitor comes back to the home page.
+  useEffect(() => {
+    const done = (e) => e.animationName === 'sign' && document.documentElement.classList.add('drawn')
+    document.addEventListener('animationend', done)
+    return () => document.removeEventListener('animationend', done)
+  }, [])
+
   return null
 }
