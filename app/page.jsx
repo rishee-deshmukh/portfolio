@@ -30,7 +30,15 @@ export default function Home() {
       <section className="hero" aria-labelledby="top">
         <div className="wrap">
           <div>
-            <p className="label"><Star />{SITE.role}</p>
+            <p className="label hero-label">
+              <Star />
+              <span>
+                {/* role on its own line, so the degree never leaves one word behind */}
+                {INTRO.eyebrow.split(/ · |(?<=,) /).map((part) => (
+                  <span key={part}>{part}</span>
+                ))}
+              </span>
+            </p>
             <h1 id="top">
               Rishee <br />Deshmukh
             </h1>

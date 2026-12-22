@@ -158,6 +158,10 @@ h1 { font-family: var(--font-display); font-weight: 200; letter-spacing: -0.025e
 .hero { padding-block: var(--space-8) var(--space-6); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); align-items: center; }
 .hero h1 { font-size: clamp(3.25rem, 8vw, 6.2rem); margin-top: var(--space-4); }
+.hero-label { align-items: flex-start; line-height: 1.9; }
+.hero-label .star { margin-top: 0.55em; }
+.hero-label span span { display: inline-block; margin-right: 0.6em; }
+.hero-label span span:first-child { display: block; }
 .lede { font-size: clamp(1.0625rem, 1.6vw, 1.2rem); line-height: 1.6; color: var(--muted); max-width: 30rem; margin-top: var(--space-5); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
 
