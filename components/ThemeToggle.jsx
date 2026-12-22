@@ -44,8 +44,8 @@ export default function ThemeToggle() {
       <div id="theme-menu" className="theme-menu" popover="auto" role="group" aria-label="Theme">
         {CHOICES.map(([value, label]) => (
           <button key={value} type="button" aria-pressed={theme === value} popoverTarget="theme-menu" popoverTargetAction="hide" onClick={() => change(value)}>
+            <span>{label}</span>
             <Star />
-            {label}
           </button>
         ))}
       </div>
