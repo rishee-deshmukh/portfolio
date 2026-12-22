@@ -428,10 +428,6 @@ h1 { font-family: var(--font-display); font-weight: 200; letter-spacing: -0.025e
     padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer;
     font: inherit; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
   }
-
-  /* the sign's two bars sit under the quote, not through it */
-  .off { padding-bottom: var(--space-9); }
-  .watermark { top: auto; bottom: var(--space-3); transform: translateX(-50%); width: min(80%, 360px); }
 }
 
 /* small uppercase labels stay readable on a phone */
@@ -456,6 +452,12 @@ h1 { font-family: var(--font-display); font-weight: 200; letter-spacing: -0.025e
   .hero h1 br { display: none; }
   .hero .lede { font-size: 0.9375rem; margin-top: var(--space-2); }
   .hero .actions { margin-top: var(--space-3); }
+}
+
+/* on a phone, either way up, the sign's two bars sit under the quote, not through it */
+@media screen and (max-width: 600px), screen and (orientation: landscape) and (max-height: 500px) {
+  .off { padding-bottom: var(--space-9); }
+  .watermark { top: auto; bottom: var(--space-3); transform: translateX(-50%); width: min(80%, 360px); }
 }
 
 /* ── Motion: the constellation draws itself in once per visit, then twinkles ── */
