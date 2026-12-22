@@ -24,6 +24,30 @@ export async function generateMetadata({ params }, parent) {
   }
 }
 
+// How the project works, as ordered steps drawn like the experience timeline:
+// a star on the step that matters most, dots on the rest.
+function Flow({ caption, stages, note }) {
+  return (
+    <figure className="flow">
+      <figcaption className="label"><Star />How it works · {caption}</figcaption>
+      <ol className="flow-steps">
+        {stages.map((st) => (
+          <li key={st.title} className={`flow-step${st.key ? ' key' : ''}`}>
+            <span className="flow-mark" aria-hidden="true">{st.key && <Star />}</span>
+            <div className="flow-title">{st.title}</div>
+            <ul>
+              {st.items.map((it) => (
+                <li key={it}>{it}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+      {note && <p className="note">{note}</p>}
+    </figure>
+  )
+}
+
 export default async function CaseStudy({ params }) {
   const { slug } = await params
   const i = PROJECTS.findIndex((x) => x.slug === slug)
@@ -52,6 +76,8 @@ export default async function CaseStudy({ params }) {
               ))}
             </div>
           )}
+
+          {p.diagram && <Flow {...p.diagram} />}
 
           <div className="case-body">
             {p.sections.map((s) => (

@@ -338,6 +338,26 @@ h1 { font-family: var(--font-display); font-weight: 200; letter-spacing: -0.025e
   .case-sec .prose { border-top: 0; padding-top: var(--space-2); }
 }
 
+/* ── Project diagrams ───────────────────────────────────────── */
+
+.flow { margin-top: var(--space-7); padding-block: var(--space-6); border-block: 1px solid var(--line); }
+.flow-steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: var(--space-6); }
+.flow-step { position: relative; padding: 30px var(--space-4) 0 0; }
+.flow-step:not(:last-child)::after { content: ""; position: absolute; top: 6px; left: 19px; right: 8px; height: 1px; background: var(--ink); }
+.flow-mark { position: absolute; left: 0; top: 0; width: 11px; height: 12px; }
+.flow-mark .star { display: block; width: 11px; height: 12px; }
+.flow-step:not(.key) .flow-mark::after { content: ""; position: absolute; left: 2px; top: 3px; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+.flow-title { font-weight: 400; line-height: 1.35; overflow-wrap: anywhere; }
+.flow-step ul { margin-top: var(--space-2); color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+.flow-step ul li + li { margin-top: 2px; }
+@media (max-width: 760px) {
+  .flow-steps { grid-auto-flow: row; grid-auto-columns: auto; }
+  .flow-step { padding: 0 0 var(--space-5) 30px; }
+  .flow-step:last-child { padding-bottom: 0; }
+  .flow-step:not(:last-child)::after { top: 20px; bottom: 6px; left: 5px; right: auto; width: 1px; height: auto; }
+  .flow-mark { top: 5px; }
+}
+
 /* ── Motion: reveal on scroll (only with JS, only if allowed) ── */
 
 @media (prefers-reduced-motion: no-preference) {
