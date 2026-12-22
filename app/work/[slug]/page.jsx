@@ -7,15 +7,19 @@ export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }))
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata({ params }, parent) {
   const { slug } = await params
   const p = PROJECTS.find((x) => x.slug === slug)
   if (!p) return {}
+  // A page-level openGraph replaces the root one, so carry the share image over.
+  const images = (await parent).openGraph?.images
+  const share = { title: `${p.title} — ${SITE.name}`, description: p.summary, images }
   return {
     title: p.title,
     description: p.summary,
     alternates: { canonical: `/work/${p.slug}` },
-    openGraph: { title: `${p.title} — ${SITE.name}`, description: p.summary, url: `${SITE.url}/work/${p.slug}` },
+    openGraph: { ...share, url: `${SITE.url}/work/${p.slug}` },
+    twitter: { ...share, card: 'summary_large_image' },
   }
 }
 
