@@ -120,6 +120,26 @@ h1 { font-family: var(--font-display); font-weight: 200; letter-spacing: -0.025e
 /* once written, drop the pen mask so the signature is drawn plainly */
 .drawn .constellation .signed { mask: none; }
 
+/* ── Background: star field, watermark ────────────── */
+
+/* The sky stays put while the page scrolls. It is fainter behind the text column. */
+.sky {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, #000, rgba(0, 0, 0, 0.45) 18%, rgba(0, 0, 0, 0.45) 82%, #000);
+  mask-image: linear-gradient(90deg, #000, rgba(0, 0, 0, 0.45) 18%, rgba(0, 0, 0, 0.45) 82%, #000);
+}
+.sky i { position: absolute; inset: 0; background: var(--ink); opacity: 0.45; -webkit-mask: url("/stars.svg"); mask: url("/stars.svg"); }
+.sky i:nth-child(2) { -webkit-mask-image: url("/twinkle-a.svg"); mask-image: url("/twinkle-a.svg"); }
+.sky i:nth-child(3) { -webkit-mask-image: url("/twinkle-b.svg"); mask-image: url("/twinkle-b.svg"); }
+@media (prefers-reduced-motion: no-preference) {
+  .sky i:nth-child(2) { animation: sky 3.2s ease-in-out infinite; }
+  .sky i:nth-child(3) { animation: sky 4.7s ease-in-out 1.3s infinite; }
+  @keyframes sky { 50% { opacity: 0.08; } }
+}
+
+.section { position: relative; }
+.watermark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: -1; width: min(92%, 620px); color: var(--ink); opacity: 0.05; pointer-events: none; }
+
 /* ── Header ─────────────────────────────────────────────────── */
 
 .site-header {
@@ -390,5 +410,5 @@ h1 { font-family: var(--font-display); font-weight: 200; letter-spacing: -0.025e
 }
 
 @media print {
-  .site-header, .card .form, .theme-toggle { display: none; }
+  .site-header, .card .form, .theme-toggle, .sky, .watermark { display: none; }
 }

@@ -29,6 +29,15 @@ export function Libra() {
   )
 }
 
+// The Libra glyph, very large and faint, behind one section.
+export function Watermark() {
+  return (
+    <svg className="watermark" viewBox="715 740 107 78" aria-hidden="true" focusable="false">
+      <path d={LIBRA} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+    </svg>
+  )
+}
+
 export function Signature() {
   return <span className="sig" aria-hidden="true" />
 }
