@@ -42,6 +42,8 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: initScript }} />
       </head>
       <body>
+        {/* star field behind every page (globals.css) */}
+        <div className="sky" aria-hidden="true"><i /><i /><i /></div>
         <a className="skip" href="#main">Skip to content</a>
         <Header />
         <main id="main">{children}</main>

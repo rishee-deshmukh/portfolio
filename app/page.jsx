@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Constellation, Star } from '@/components/Art'
+import { Constellation, Star, Watermark } from '@/components/Art'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
 import ResumeLink from '@/components/ResumeLink'
@@ -159,6 +159,7 @@ export default function Home() {
       </section>
 
       <section id="off-the-clock" className="section off" aria-labelledby="off-h">
+        <Watermark />
         <div className="wrap">
           <div className="section-head reveal">
             <p className="label"><Star />Off the clock</p>
