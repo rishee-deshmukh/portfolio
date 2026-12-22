@@ -362,15 +362,17 @@ h1 { font-family: var(--font-display); font-weight: 200; letter-spacing: -0.025e
   .flow-mark { top: 5px; }
 }
 
-/* ── Motion: the constellation draws itself in, once per visit ── */
+/* ── Motion: the constellation draws itself in once per visit, then twinkles ── */
 
 @media (prefers-reduced-motion: no-preference) {
   html:not(.drawn) .constellation .draw { stroke-dasharray: 1 1; animation: draw 0.55s ease var(--d) both; }
-  html:not(.drawn) .constellation .appear { animation: appear 0.5s ease var(--d) both; }
+  .constellation .appear { animation: twinkle var(--t) ease-in-out calc(var(--d) + 1s) infinite; }
+  html:not(.drawn) .constellation .appear { animation: appear 0.5s ease var(--d) both, twinkle var(--t) ease-in-out calc(var(--d) + 1s) infinite; }
   html:not(.drawn) .constellation .sig { animation: sign 0.9s ease-in-out 0.9s both; }
   /* opacity hides the round line cap before a line starts */
   @keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; } }
   @keyframes appear { from { opacity: 0; } }
+  @keyframes twinkle { 50% { opacity: 0.25; } }
   @keyframes sign { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 }
 

@@ -9,7 +9,9 @@ const LINES = [
   ['M526 485L490 655', 0.55], ['M986 464L922 647', 0.55], ['M922 647L969 730', 0.95],
   ...LIBRA.split(/(?=M720 813)/).map((d) => [d, 1.3]),
 ]
+// --d: when it appears, --t: length of one twinkle (uneven, so they never pulse together)
 const delay = (s) => ({ '--d': `${s}s` })
+const shine = (s, i) => ({ ...delay(s), '--t': `${2.6 + ((i * 5) % 7) * 0.45}s` })
 
 export function Star() {
   return (
@@ -41,11 +43,11 @@ export function Constellation() {
           ))}
         </g>
         {STARS.map(([x, y, k], i) => (
-          <path key={x} className="appear" style={delay(i ? 0.45 : 0)} fill="currentColor" transform={`translate(${x} ${y}) scale(${k})`} d={STAR} />
+          <path key={x} className="appear" style={shine(i ? 0.45 : 0, i)} fill="currentColor" transform={`translate(${x} ${y}) scale(${k})`} d={STAR} />
         ))}
         {DOTS.map(([x, y, r], i) => (
           // the first three dots end the lines; the rest are scattered and come out of order
-          <circle key={`${x}-${y}`} className="appear" style={delay(i < 3 ? [1, 1, 1.35][i] : 0.2 + ((i * 7) % 11) / 10)} cx={x} cy={y} r={r} fill="currentColor" />
+          <circle key={`${x}-${y}`} className="appear" style={shine(i < 3 ? [1, 1, 1.35][i] : 0.2 + ((i * 7) % 11) / 10, i + 3)} cx={x} cy={y} r={r} fill="currentColor" />
         ))}
       </svg>
       <Signature />
