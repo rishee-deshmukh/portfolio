@@ -430,15 +430,6 @@ h1 { font-family: var(--font-display); font-weight: 200; letter-spacing: -0.025e
   }
 }
 
-/* the quote runs tall on a phone, so the sign is a little wider than the screen
-   to keep its bars where they fall on desktop; only its empty margin is cut off */
-@media screen and (max-width: 600px) {
-  .off { overflow-x: clip; }
-  .watermark { width: 106%; }
-  /* shrinks with the screen, so narrow phones wrap the quote the same way */
-  .off .wrap > p:not(.label) { font-size: clamp(1.25rem, 6.5vw, 1.6rem); }
-}
-
 /* small uppercase labels stay readable on a phone */
 @media screen and (max-width: 600px) {
   .nav, .label, .work-meta, .role-dates, .field label, .js .more { font-size: 0.75rem; }
@@ -461,6 +452,12 @@ h1 { font-family: var(--font-display); font-weight: 200; letter-spacing: -0.025e
   .hero h1 br { display: none; }
   .hero .lede { font-size: 0.9375rem; margin-top: var(--space-2); }
   .hero .actions { margin-top: var(--space-3); }
+}
+
+/* on a phone, either way up, the sign's two bars sit under the quote, not through it */
+@media screen and (max-width: 600px), screen and (orientation: landscape) and (max-height: 500px) {
+  .off { padding-bottom: var(--space-9); }
+  .watermark { top: auto; bottom: var(--space-3); transform: translateX(-50%); width: min(80%, 360px); }
 }
 
 /* ── Motion: the constellation draws itself in once per visit, then twinkles ── */
