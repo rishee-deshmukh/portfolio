@@ -91,6 +91,7 @@ export const PROJECTS = [
       "Parallel LangGraph agents plus static analysers (Semgrep, Bandit, Ruff, ESLint). Built twice: a first version that reached 90% recall, then a rebuild with a controlled evaluation of what the multi-agent design really adds.",
     stack: ["Python", "FastAPI", "LangGraph", "React", "TypeScript", "Supabase", "Semgrep", "Bandit", "Ruff", "ESLint"],
     links: [
+      { label: "Live demo", href: "https://code-review-v2i1.onrender.com" },
       { label: "v2 repository on GitHub", href: "https://github.com/rishee-deshmukh/Multi-Agent-Code-Review-System" },
     ],
     diagram: {
