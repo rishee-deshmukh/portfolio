@@ -6,7 +6,7 @@ This is the source code for my personal portfolio — feel free to look around.
 
 ## Built With
 
-Next.js 14 · Vercel · Satoshi · Aileron · JetBrains Mono
+Next.js 16 · Vercel · Satoshi · Aileron · JetBrains Mono
 
 ## Want to Run It Locally?
 

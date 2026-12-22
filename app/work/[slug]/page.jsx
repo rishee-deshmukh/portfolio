@@ -8,7 +8,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }, parent) {
-  const p = PROJECTS.find((x) => x.slug === params.slug)
+  const { slug } = await params
+  const p = PROJECTS.find((x) => x.slug === slug)
   if (!p) return {}
   // A page-level openGraph replaces the root one, so carry the share image over.
   const images = (await parent).openGraph?.images
@@ -22,8 +23,9 @@ export async function generateMetadata({ params }, parent) {
   }
 }
 
-export default function CaseStudy({ params }) {
-  const i = PROJECTS.findIndex((x) => x.slug === params.slug)
+export default async function CaseStudy({ params }) {
+  const { slug } = await params
+  const i = PROJECTS.findIndex((x) => x.slug === slug)
   if (i === -1) notFound()
   const p = PROJECTS[i]
   const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length]

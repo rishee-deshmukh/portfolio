@@ -40,7 +40,8 @@ export default function Home() {
                 alt="Portrait of Rishee Deshmukh"
                 width={640}
                 height={640}
-                priority
+                preload
+                fetchPriority="high"
                 sizes="(max-width: 760px) 104px, 248px"
               />
             </div>
