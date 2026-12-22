@@ -7,8 +7,9 @@ export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }))
 }
 
-export function generateMetadata({ params }) {
-  const p = PROJECTS.find((x) => x.slug === params.slug)
+export async function generateMetadata({ params }) {
+  const { slug } = await params
+  const p = PROJECTS.find((x) => x.slug === slug)
   if (!p) return {}
   return {
     title: p.title,
@@ -18,8 +19,9 @@ export function generateMetadata({ params }) {
   }
 }
 
-export default function CaseStudy({ params }) {
-  const i = PROJECTS.findIndex((x) => x.slug === params.slug)
+export default async function CaseStudy({ params }) {
+  const { slug } = await params
+  const i = PROJECTS.findIndex((x) => x.slug === slug)
   if (i === -1) notFound()
   const p = PROJECTS[i]
   const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length]
