@@ -154,15 +154,26 @@ h1 { font-family: var(--font-display); font-weight: 200; letter-spacing: -0.025e
 .nav a:hover { color: var(--ink); text-decoration: underline; }
 
 .theme-toggle {
-  position: relative; display: inline-flex; align-items: center; justify-content: center;
-  width: 40px; height: 40px; margin-right: -8px;
-  color: var(--ink); border-radius: var(--pill);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; margin-right: -8px; padding: 0; border: 0;
+  background: none; color: var(--ink); border-radius: var(--pill); cursor: pointer;
 }
 .theme-toggle:hover { background: var(--surface); }
-.theme-toggle:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
 .theme-toggle svg { display: none; width: 20px; height: 20px; }
-/* the invisible select takes the clicks; 16px stops iOS zooming in on tap */
-.theme-toggle select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+/* top layer, lined up under the toggle at the right edge of .wrap */
+.theme-menu {
+  position: fixed; inset: auto; top: 56px; right: calc(max(var(--gutter), (100% - var(--max)) / 2) - 8px);
+  margin: 0; padding: 6px 0; min-width: 9rem;
+  background: var(--bg); color: var(--ink); border: 1px solid var(--ink); border-radius: 2px;
+}
+.theme-menu:popover-open { display: grid; }
+.theme-menu button {
+  display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 var(--space-4);
+  border: 0; background: none; color: var(--muted); cursor: pointer;
+  font: inherit; letter-spacing: inherit; text-transform: inherit;
+}
+.theme-menu button:hover, .theme-menu button[aria-pressed="true"] { color: var(--ink); }
+.theme-menu button:not([aria-pressed="true"]) .star { visibility: hidden; }
 :root:not([data-theme]) .theme-toggle .icon-device,
 :root[data-theme="light"] .theme-toggle .icon-sun,
 :root[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
