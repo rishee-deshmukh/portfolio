@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Constellation, Star, Watermark } from '@/components/Art'
+import Bullets from '@/components/Bullets'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
 import ResumeLink from '@/components/ResumeLink'
@@ -75,7 +76,7 @@ export default function Home() {
                   <Star />
                   <span>
                     <span className="work-title">{p.title}</span>
-                    <span className="work-sum" style={{ display: 'block' }}>{p.summary}</span>
+                    <span className="work-sum">{p.summary}</span>
                   </span>
                   <span className="work-meta">
                     {p.tag} · {p.year}
@@ -106,11 +107,7 @@ export default function Home() {
                 <div>
                   <h3>{r.role}</h3>
                   <p className="role-org">{r.org}</p>
-                  <ul className="bullets">
-                    {r.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
+                  <Bullets items={r.bullets} about={r.org} />
                 </div>
               </article>
             ))}
