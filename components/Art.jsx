@@ -3,6 +3,14 @@
 // follows the theme.
 import { DOTS, LIBRA, STAR, STARS } from './art-paths'
 
+// Draw-in order (globals.css): [shape, start delay in seconds]
+const LINES = [
+  ['M773 286L557 455', 0.15], ['M806 286L974 422', 0.15],
+  ['M526 485L490 655', 0.55], ['M986 464L922 647', 0.55], ['M922 647L969 730', 0.95],
+  ...LIBRA.split(/(?=M720 813)/).map((d) => [d, 1.3]),
+]
+const delay = (s) => ({ '--d': `${s}s` })
+
 export function Star() {
   return (
     <svg className="star" viewBox="-41 -46 82 92" aria-hidden="true" focusable="false">
@@ -28,14 +36,16 @@ export function Constellation() {
     <div className="constellation" aria-hidden="true">
       <svg viewBox="370 205 770 625" focusable="false">
         <g stroke="currentColor" strokeWidth="3.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M557 455L773 286M806 286L974 422M526 485L490 655M986 464L922 647L969 730" />
-          <path d={LIBRA} />
+          {LINES.map(([d, s]) => (
+            <path key={d} className="draw" style={delay(s)} pathLength="1" d={d} />
+          ))}
         </g>
-        {STARS.map(([x, y, k]) => (
-          <path key={x} fill="currentColor" transform={`translate(${x} ${y}) scale(${k})`} d={STAR} />
+        {STARS.map(([x, y, k], i) => (
+          <path key={x} className="appear" style={delay(i ? 0.45 : 0)} fill="currentColor" transform={`translate(${x} ${y}) scale(${k})`} d={STAR} />
         ))}
-        {DOTS.map(([x, y, r]) => (
-          <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill="currentColor" />
+        {DOTS.map(([x, y, r], i) => (
+          // the first three dots end the lines; the rest are scattered and come out of order
+          <circle key={`${x}-${y}`} className="appear" style={delay(i < 3 ? [1, 1, 1.35][i] : 0.2 + ((i * 7) % 11) / 10)} cx={x} cy={y} r={r} fill="currentColor" />
         ))}
       </svg>
       <Signature />
