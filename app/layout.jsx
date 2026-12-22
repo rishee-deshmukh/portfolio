@@ -1,15 +1,11 @@
 import './globals.css'
-import { Inter, Cormorant_Garamond } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import { SITE } from '@/content/site'
 import Header from '@/components/Header'
 import RevealObserver from '@/components/RevealObserver'
 
 // Fallback only: Apple devices use San Francisco through the system font stack.
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' })
-
-// Display serif for the name and headings; it pairs with San Francisco and
-// carries the editorial, old-money tone. Weight 500 only (it is a light face).
-const cormorant = Cormorant_Garamond({ subsets: ['latin'], style: ['normal', 'italic'], weight: ['500'], display: 'swap', variable: '--font-serif', adjustFontFallback: false })
 
 const title = `${SITE.name} — ${SITE.role}`
 
@@ -36,7 +32,7 @@ const initScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t===
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${cormorant.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={inter.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: initScript }} />
       </head>

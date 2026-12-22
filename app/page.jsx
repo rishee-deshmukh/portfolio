@@ -1,5 +1,5 @@
-import Image from 'next/image'
 import Link from 'next/link'
+import { Constellation, Star } from '@/components/Art'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
 import ResumeLink from '@/components/ResumeLink'
@@ -29,30 +29,20 @@ export default function Home() {
 
       <section className="hero" aria-labelledby="top">
         <div className="wrap">
-          <p className="label">{INTRO.eyebrow}</p>
-          <div className="hero-name">
-            <h1 id="top" className="display">
-              Rishee <br /><span className="second">Deshmukh</span>
+          <div>
+            <p className="label"><Star />{SITE.role}</p>
+            <h1 id="top">
+              Rishee <br />Deshmukh
             </h1>
-            <div className="portrait">
-              <Image
-                src="/portrait.webp"
-                alt="Portrait of Rishee Deshmukh"
-                width={640}
-                height={640}
-                preload
-                fetchPriority="high"
-                sizes="(max-width: 760px) 104px, 248px"
-              />
+            <p className="lede">{INTRO.lede}</p>
+            <div className="actions">
+              <ResumeLink className="btn btn-primary"><DownloadIcon />Download Résumé</ResumeLink>
+              <a className="btn" href={`mailto:${SITE.email}`}><MailIcon />Email</a>
+              <a className="btn" href={SITE.github} target="_blank" rel="noopener noreferrer"><GitHubIcon />GitHub</a>
+              <a className="btn" href={SITE.linkedin} target="_blank" rel="noopener noreferrer"><LinkedInIcon />LinkedIn</a>
             </div>
           </div>
-          <p className="lede">{INTRO.lede}</p>
-          <div className="actions">
-            <ResumeLink className="btn btn-primary"><DownloadIcon />Download Résumé</ResumeLink>
-            <a className="btn" href={`mailto:${SITE.email}`}><MailIcon />Email</a>
-            <a className="btn" href={SITE.github} target="_blank" rel="noopener noreferrer"><GitHubIcon />GitHub</a>
-            <a className="btn" href={SITE.linkedin} target="_blank" rel="noopener noreferrer"><LinkedInIcon />LinkedIn</a>
-          </div>
+          <Constellation />
           <ul className="proof">
             {INTRO.proof.map((p) => (
               <li key={p.head}>
@@ -67,14 +57,14 @@ export default function Home() {
       <section id="work" className="section" aria-labelledby="work-h">
         <div className="wrap">
           <div className="section-head reveal">
-            <p className="label">Selected work</p>
+            <p className="label"><Star />Selected work</p>
             <h2 id="work-h">Things I have built and measured</h2>
           </div>
           <ol className="work-list">
-            {PROJECTS.map((p, i) => (
+            {PROJECTS.map((p) => (
               <li key={p.slug} className="reveal">
                 <Link href={`/work/${p.slug}`} className="work-row">
-                  <span className="work-num">{String(i + 1).padStart(2, '0')}</span>
+                  <Star />
                   <span>
                     <span className="work-title">{p.title}</span>
                     <span className="work-sum" style={{ display: 'block' }}>{p.summary}</span>
@@ -93,12 +83,13 @@ export default function Home() {
       <section id="experience" className="section" aria-labelledby="exp-h">
         <div className="wrap">
           <div className="section-head reveal">
-            <p className="label">Experience</p>
+            <p className="label"><Star />Experience</p>
             <h2 id="exp-h">Where I have worked</h2>
           </div>
           <div>
-            {EXPERIENCE.map((r) => (
-              <article key={r.org + r.dates} className="role reveal">
+            {EXPERIENCE.map((r, i) => (
+              <article key={r.org + r.dates} className={`role timeline reveal${i ? ' past' : ''}`}>
+                <span className="node"><Star /></span>
                 <div className="role-dates">
                   {r.dates}
                   <br />
@@ -122,7 +113,7 @@ export default function Home() {
       <section id="education" className="section" aria-labelledby="edu-h">
         <div className="wrap">
           <div className="section-head reveal">
-            <p className="label">Education</p>
+            <p className="label"><Star />Education</p>
             <h2 id="edu-h">Where I studied</h2>
           </div>
           <div>
@@ -145,7 +136,7 @@ export default function Home() {
       <section id="skills" className="section" aria-labelledby="skills-h">
         <div className="wrap">
           <div className="section-head reveal">
-            <p className="label">Skills</p>
+            <p className="label"><Star />Skills</p>
             <h2 id="skills-h">What I work with</h2>
           </div>
           <dl className="skills">
@@ -162,7 +153,7 @@ export default function Home() {
       <section id="off-the-clock" className="section off" aria-labelledby="off-h">
         <div className="wrap">
           <div className="section-head reveal">
-            <p className="label">Off the clock</p>
+            <p className="label"><Star />Off the clock</p>
             <h2 id="off-h" className="sr-only">Off the clock</h2>
           </div>
           <p className="reveal">{OFF_THE_CLOCK.text}</p>

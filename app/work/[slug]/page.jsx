@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Star } from '@/components/Art'
 import Footer from '@/components/Footer'
 import { PROJECTS, SITE } from '@/content/site'
 
@@ -36,8 +37,8 @@ export default async function CaseStudy({ params }) {
       <article className="case">
         <div className="wrap">
           <Link href="/#work" className="back">← All work</Link>
-          <p className="label" style={{ marginTop: 'var(--space-5)' }}>{p.tag} · {p.year}</p>
-          <h1 className="display">{p.title}</h1>
+          <p className="label" style={{ marginTop: 'var(--space-5)' }}><Star />{p.tag} · {p.year}</p>
+          <h1>{p.title}</h1>
           <p className="lede">{p.summary}</p>
           <ul className="case-meta" aria-label="Technologies">
             {p.stack.map((s) => (
