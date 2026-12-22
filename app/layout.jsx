@@ -1,5 +1,6 @@
 import './globals.css'
 import { Inter } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
 import { SITE } from '@/content/site'
 import Header from '@/components/Header'
 import RevealObserver from '@/components/RevealObserver'
@@ -45,6 +46,8 @@ export default function RootLayout({ children }) {
         <Header />
         <main id="main">{children}</main>
         <RevealObserver />
+        {/* Vercel Web Analytics: page views, no cookies */}
+        <Analytics />
       </body>
     </html>
   )
