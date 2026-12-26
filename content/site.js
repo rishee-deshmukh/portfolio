@@ -88,7 +88,7 @@ export const PROJECTS = [
     year: "2026",
     tag: "v1 and v2",
     summary:
-      "Parallel LangGraph agents plus static analysers (Semgrep, Bandit, Ruff, ESLint). Built twice: a first version that reached 90% recall, then a rebuild with a controlled evaluation of what the multi-agent design really adds.",
+      "Parallel LangGraph agents plus static analysers (Semgrep, Bandit, Ruff, ESLint). Built twice: a first version, then a rebuild with a controlled evaluation of what the multi-agent design really adds.",
     stack: ["Python", "FastAPI", "LangGraph", "Gemini", "React", "TypeScript", "Semgrep", "Bandit", "Ruff", "ESLint"],
     links: [
       { label: "Live demo", href: "https://code-review.risheedeshmukh.com" },
