@@ -89,7 +89,7 @@ export const PROJECTS = [
     tag: "v1 and v2",
     summary:
       "Parallel LangGraph agents plus static analysers (Semgrep, Bandit, Ruff, ESLint). Built twice: a first version that reached 90% recall, then a rebuild with a controlled evaluation of what the multi-agent design really adds.",
-    stack: ["Python", "FastAPI", "LangGraph", "React", "TypeScript", "Semgrep", "Bandit", "Ruff", "ESLint"],
+    stack: ["Python", "FastAPI", "LangGraph", "Gemini", "React", "TypeScript", "Semgrep", "Bandit", "Ruff", "ESLint"],
     links: [
       { label: "Live demo", href: "https://code-review.risheedeshmukh.com" },
       { label: "v2 repository on GitHub", href: "https://github.com/rishee-deshmukh/Multi-Agent-Code-Review-System" },
@@ -145,7 +145,7 @@ export const PROJECTS = [
       {
         heading: "What I learned",
         body: [
-          "A single prompt (F1 0.70) and the static tools alone (F1 0.68) are strong baselines. The full pipeline (F1 0.37) found about as much, but reported roughly three findings per clean file, so precision is the open problem. The evaluation also shows where the extra agents help: they recover performance issues that static tools largely miss.",
+          "The static tools alone (F1 0.68) are a strong baseline. The full pipeline (F1 0.37) found more (0.79 recall against 0.68), but reported roughly three findings per clean file, so precision is the open problem. The evaluation also shows where the LLM agents help: they recover performance issues that static tools largely miss.",
           "Why the pipeline is noisy is still untested. My hypothesis is that each specialist, asked to review its own domain, nearly always returns something. Letting agents return nothing, or filtering in the synthesizer, are the next experiments, and they would need a fresh held-out set. The repository documents the protocol and its limits: one labeler, a small synthetic set, one run per system.",
         ],
       },
