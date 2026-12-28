@@ -101,14 +101,15 @@ export const PROJECTS = [
         { title: "Static analysers", items: ["Semgrep", "Bandit", "Ruff", "ESLint"] },
         { title: "Normalize", items: ["Findings in one shared format"] },
         { title: "Three agents, in parallel", items: ["Security", "Performance", "Maintainability"], key: true },
-        { title: "Synthesizer", items: ["Merges, ranks, adds findings and proposes fixed code"] },
+        { title: "Checker", items: ["Rejects findings that do not hold up"] },
+        { title: "Synthesizer", items: ["Merges, ranks and proposes fixed code"] },
       ],
     },
     sections: [
       {
         heading: "The idea",
         body: [
-          "Most automated reviewers run one model over the code and return a flat list of warnings. This project splits the job: three specialist agents (security, performance, maintainability) run in parallel, grounded by static analysis, and a synthesizer merges and deduplicates their findings, adds its own and proposes fixed code.",
+          "Most automated reviewers run one model over the code and return a flat list of warnings. This project splits the job: three specialist agents (security, performance, maintainability) run in parallel, grounded by static analysis. A checker rejects findings that do not hold up, and a synthesizer merges the rest and proposes fixed code. Code is only changed for a confirmed security or performance finding.",
         ],
       },
       {
@@ -134,19 +135,24 @@ export const PROJECTS = [
       {
         heading: "Version 2: a controlled evaluation",
         body: [
-          "The rebuild treats evaluation as the main deliverable. Four systems were scored on a held-out set of 67 files (56 labeled issues, 14 clean files) with strict matching on file, category, vulnerability class and line: static tools only, a single LLM prompt, the multi-agent graph without static findings, and the full system.",
-          "Every model response is cached and committed, so the whole comparison replays offline with identical results (4 systems across 97 files, 0 differences).",
+          "The rebuild treats evaluation as the main deliverable. Four systems were scored on a held-out set of 67 files with strict matching on file, category, vulnerability class and line. The result was negative: the full pipeline (F1 0.37) did worse than a single LLM prompt (0.70) and than the static tools alone (0.68), mainly because every clean file got findings.",
+        ],
+      },
+      {
+        heading: "Fixing the noise",
+        body: [
+          "Replaying the cached run showed why clean files were flagged. The specialists almost never returned an empty list, nothing could reject a finding, and the synthesizer added findings of its own. I gave the specialists a reporting bar, added a checker step, turned maintainability notes into suggestions, and changed code only for confirmed security or performance findings. Then I tested it on 50 new files, with the pass marks written down before the run.",
         ],
         stats: [
-          { value: "0.79", label: "recall of the full pipeline on held-out files" },
-          { value: "0.13 → 0.47+", label: "recall on performance issues: static tools alone versus the LLM systems" },
+          { value: "0 → 17", label: "of 20 clean files returned unchanged" },
+          { value: "122 → 16", label: "false positives on the holdout set" },
+          { value: "35 → 40", label: "of 49 labelled issues found" },
         ],
       },
       {
         heading: "What I learned",
         body: [
-          "The static tools alone (F1 0.68) are a strong baseline. The full pipeline (F1 0.37) found more (0.79 recall against 0.68), but reported roughly three findings per clean file, so precision is the open problem. The evaluation also shows where the LLM agents help: they recover performance issues that static tools largely miss.",
-          "A replay of the cached run points to two sources of noise. The security and performance specialists almost never return nothing, although their prompts already allow it: on the 14 clean files, only 1 of 28 responses was empty. The synthesizer also adds findings of its own. Removing them, as a post-hoc check, cuts false positives from 135 to 75 and raises precision from 0.25 to 0.37 with recall unchanged, but all 14 clean files still raise an alarm. The next experiments are to drop the synthesizer's additions and to set a higher reporting bar in the specialist prompts, both judged on a fresh held-out set. The repository documents the protocol and its limits: one labeler, a small synthetic set, one run per system.",
+          "Measuring came before fixing: recall alone hid that the first design flagged every clean file. The new pipeline scores highest on the holdout set (F1 0.76, against 0.63 for the static tools and 0.55 for one prompt), but the confidence intervals overlap, so I do not claim it beats them. Performance issues remain the weak side, and reported line numbers drift in longer files. The repository documents the protocol and its limits.",
         ],
       },
     ],
