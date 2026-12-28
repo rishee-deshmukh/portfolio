@@ -135,7 +135,7 @@ export const PROJECTS = [
       {
         heading: "Version 2: a controlled evaluation",
         body: [
-          "The rebuild treats evaluation as the main deliverable. Four systems were scored on a held-out set of 67 files with strict matching on file, category, vulnerability class and line. The result was negative: the full pipeline (F1 0.37) did worse than a single LLM prompt (0.70) and than the static tools alone (0.68), mainly because every clean file got findings.",
+          "The rebuild treats evaluation as the main deliverable. Four systems were scored on a held-out set of 67 files with strict matching on file, category, vulnerability class and line. The result was negative: the full pipeline (F1 0.37) did worse than a single LLM prompt (0.70) and than the static tools alone (0.68), mainly because of false positives, including on every clean file.",
         ],
       },
       {
@@ -152,7 +152,7 @@ export const PROJECTS = [
       {
         heading: "What I learned",
         body: [
-          "Measuring came before fixing: recall alone hid that the first design flagged every clean file. The new pipeline scores highest on the holdout set (F1 0.76, against 0.63 for the static tools and 0.55 for one prompt), but the confidence intervals overlap, so I do not claim it beats them. Performance issues remain the weak side, and reported line numbers drift in longer files. The repository documents the protocol and its limits: one labeler, who also wrote the prompts, short synthetic files, and one run per system.",
+          "Measuring came before fixing: recall alone hid that the first version 2 pipeline flagged every clean file. The new pipeline scores highest on the holdout set (F1 0.76, against 0.63 for the static tools and 0.55 for one prompt), but the confidence intervals overlap, so I do not claim it beats them. Performance issues remain the weak side, and reported line numbers drift in longer files. The repository documents the protocol and its limits: one labeler, who also wrote the prompts, short synthetic files, and one run per system.",
         ],
       },
     ],
