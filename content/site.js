@@ -101,14 +101,14 @@ export const PROJECTS = [
         { title: "Static analysers", items: ["Semgrep", "Bandit", "Ruff", "ESLint"] },
         { title: "Normalize", items: ["Findings in one shared format"] },
         { title: "Three agents, in parallel", items: ["Security", "Performance", "Maintainability"], key: true },
-        { title: "Synthesizer", items: ["Merges, ranks and proposes fixed code"] },
+        { title: "Synthesizer", items: ["Merges, ranks, adds findings and proposes fixed code"] },
       ],
     },
     sections: [
       {
         heading: "The idea",
         body: [
-          "Most automated reviewers run one model over the code and return a flat list of warnings. This project splits the job: three specialist agents (security, performance, maintainability) run in parallel, grounded by static analysis, and a synthesizer merges and deduplicates their findings and proposes fixed code.",
+          "Most automated reviewers run one model over the code and return a flat list of warnings. This project splits the job: three specialist agents (security, performance, maintainability) run in parallel, grounded by static analysis, and a synthesizer merges and deduplicates their findings, adds its own and proposes fixed code.",
         ],
       },
       {
@@ -146,7 +146,7 @@ export const PROJECTS = [
         heading: "What I learned",
         body: [
           "The static tools alone (F1 0.68) are a strong baseline. The full pipeline (F1 0.37) found more (0.79 recall against 0.68), but reported roughly three findings per clean file, so precision is the open problem. The evaluation also shows where the LLM agents help: they recover performance issues that static tools largely miss.",
-          "Why the pipeline is noisy is still untested. My hypothesis is that each specialist, asked to review its own domain, nearly always returns something. Letting agents return nothing, or filtering in the synthesizer, are the next experiments, and they would need a fresh held-out set. The repository documents the protocol and its limits: one labeler, a small synthetic set, one run per system.",
+          "A replay of the cached run points to two sources of noise. The security and performance specialists almost never return nothing, although their prompts already allow it: on the 14 clean files, only 1 of 28 responses was empty. The synthesizer also adds findings of its own. Removing them, as a post-hoc check, cuts false positives from 135 to 75 and raises precision from 0.25 to 0.37 with recall unchanged, but all 14 clean files still raise an alarm. The next experiments are to drop the synthesizer's additions and to set a higher reporting bar in the specialist prompts, both judged on a fresh held-out set. The repository documents the protocol and its limits: one labeler, a small synthetic set, one run per system.",
         ],
       },
     ],
