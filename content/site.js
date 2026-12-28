@@ -152,7 +152,7 @@ export const PROJECTS = [
       {
         heading: "What I learned",
         body: [
-          "Measuring came before fixing: recall alone hid that the first design flagged every clean file. The new pipeline scores highest on the holdout set (F1 0.76, against 0.63 for the static tools and 0.55 for one prompt), but the confidence intervals overlap, so I do not claim it beats them. Performance issues remain the weak side, and reported line numbers drift in longer files. The repository documents the protocol and its limits.",
+          "Measuring came before fixing: recall alone hid that the first design flagged every clean file. The new pipeline scores highest on the holdout set (F1 0.76, against 0.63 for the static tools and 0.55 for one prompt), but the confidence intervals overlap, so I do not claim it beats them. Performance issues remain the weak side, and reported line numbers drift in longer files. The repository documents the protocol and its limits: one labeler, who also wrote the prompts, short synthetic files, and one run per system.",
         ],
       },
     ],
